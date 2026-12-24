@@ -1,0 +1,903 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>1300</width>
+    <height>820</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>1100</width>
+    <height>700</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Forest Fire &amp; Smoke Detector</string>
+  </property>
+  <property name="windowIcon">
+   <iconset>
+    <normaloff>tree.png</normaloff>tree.png</iconset>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">QMainWindow, QWidget#centralwidget {
+    background-color: #F4F5F7;
+    color: #1F2937;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+QLabel#header_title {
+    color: #111827;
+    font-size: 18px;
+    font-weight: 600;
+}
+QLabel#header_subtitle {
+    color: #6B7280;
+    font-size: 12px;
+}
+QLabel#status_pill {
+    color: #4B5563;
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    padding: 5px 10px;
+    font-size: 11px;
+    font-weight: 500;
+}
+QTabWidget::pane {
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    background-color: #FFFFFF;
+    padding: 8px;
+    top: -1px;
+}
+QTabBar::tab {
+    background-color: transparent;
+    color: #6B7280;
+    min-width: 110px;
+    padding: 8px 16px;
+    margin-right: 4px;
+    border: 1px solid transparent;
+    border-bottom: 2px solid transparent;
+    font-size: 13px;
+    font-weight: 600;
+}
+QTabBar::tab:selected {
+    background-color: #FFFFFF;
+    color: #1B4332;
+    border: 1px solid #D1D5DB;
+    border-bottom: 2px solid #1B4332;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+QTabBar::tab:hover:!selected {
+    color: #111827;
+    background-color: #E5E7EB;
+    border-top-left-radius: 4px;
+    border-top-right-radius: 4px;
+}
+QGroupBox {
+    background-color: #FFFFFF;
+    border: 1px solid #D1D5DB;
+    border-radius: 5px;
+    margin-top: 12px;
+    padding: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #374151;
+}
+QGroupBox::title {
+    subcontrol-origin: margin;
+    subcontrol-position: top left;
+    left: 10px;
+    padding: 0 5px;
+    color: #374151;
+    background-color: #FFFFFF;
+}
+QLabel#resim_label, QLabel#resim_label2, QLabel#resim_label3 {
+    background-color: #F9FAFB;
+    border: 1px solid #E5E7EB;
+    border-radius: 4px;
+    color: #6B7280;
+    font-size: 12px;
+}
+QPlainTextEdit {
+    background-color: #F9FAFB;
+    color: #991B1B;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    padding: 6px;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 11.5px;
+}
+QPlainTextEdit#konsol_ayarlar, QPlainTextEdit#region_log_console {
+    color: #1F2937;
+}
+QLineEdit, QComboBox {
+    background-color: #FFFFFF;
+    color: #111827;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    padding: 6px 8px;
+    font-size: 12.5px;
+}
+QLineEdit:focus, QComboBox:focus {
+    border: 1px solid #1B4332;
+}
+QComboBox QAbstractItemView {
+    background-color: #FFFFFF;
+    color: #111827;
+    selection-background-color: #E6F0EC;
+    selection-color: #111827;
+}
+QPushButton {
+    background-color: #FFFFFF;
+    color: #1F2937;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    padding: 7px 14px;
+    font-size: 12.5px;
+    font-weight: 500;
+    min-height: 18px;
+}
+QPushButton:hover {
+    background-color: #F3F4F6;
+    border-color: #9CA3AF;
+}
+QPushButton:pressed {
+    background-color: #E5E7EB;
+}
+QPushButton#algilama_butonu, QPushButton#yetkili_kaydet_butonu, QPushButton#region_save_button {
+    background-color: #1B4332;
+    border: 1px solid #1B4332;
+    color: #FFFFFF;
+    font-weight: 600;
+}
+QPushButton#algilama_butonu:hover, QPushButton#yetkili_kaydet_butonu:hover, QPushButton#region_save_button:hover {
+    background-color: #2D6A4F;
+    border-color: #2D6A4F;
+}
+QPushButton#upload_image_button, QPushButton#region_detect_button {
+    background-color: #F9FAFB;
+    border: 1px solid #1B4332;
+    color: #1B4332;
+    font-weight: 600;
+}
+QPushButton#upload_image_button:hover, QPushButton#region_detect_button:hover {
+    background-color: #ECFDF5;
+}
+QPushButton#stop_button, QPushButton#yetkili_sil_butonu, QPushButton#region_delete_button {
+    background-color: #FFFFFF;
+    border: 1px solid #FCA5A5;
+    color: #B91C1C;
+}
+QPushButton#stop_button:hover, QPushButton#yetkili_sil_butonu:hover, QPushButton#region_delete_button:hover {
+    background-color: #FEF2F2;
+    border-color: #EF4444;
+}
+QTableWidget {
+    background-color: #FFFFFF;
+    alternate-background-color: #F9FAFB;
+    color: #1F2937;
+    gridline-color: #E5E7EB;
+    border: 1px solid #D1D5DB;
+    border-radius: 4px;
+    font-size: 12.5px;
+    selection-background-color: #E6F0EC;
+    selection-color: #111827;
+}
+QHeaderView::section {
+    background-color: #F3F4F6;
+    color: #374151;
+    padding: 7px 8px;
+    border: none;
+    border-bottom: 1px solid #D1D5DB;
+    border-right: 1px solid #E5E7EB;
+    font-weight: 600;
+    font-size: 12px;
+}
+QLabel.field_label {
+    color: #374151;
+    font-size: 12px;
+    font-weight: 600;
+    margin-top: 2px;
+}</string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="main_vertical_layout">
+    <property name="spacing">
+     <number>8</number>
+    </property>
+    <property name="leftMargin">
+     <number>14</number>
+    </property>
+    <property name="topMargin">
+     <number>10</number>
+    </property>
+    <property name="rightMargin">
+     <number>14</number>
+    </property>
+    <property name="bottomMargin">
+     <number>10</number>
+    </property>
+    <item>
+     <layout class="QHBoxLayout" name="header_layout">
+      <item>
+       <layout class="QVBoxLayout" name="title_stack">
+        <property name="spacing">
+         <number>1</number>
+        </property>
+        <item>
+         <widget class="QLabel" name="header_title">
+          <property name="text">
+           <string>Forest Fire &amp; Smoke Detector</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QLabel" name="header_subtitle">
+          <property name="text">
+           <string>Jawaharlal Nehru University — Monitoring &amp; Alert Console</string>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <spacer name="header_spacer">
+        <property name="orientation">
+         <enum>Qt::Horizontal</enum>
+        </property>
+        <property name="sizeHint" stdset="0">
+         <size>
+          <width>40</width>
+          <height>20</height>
+         </size>
+        </property>
+       </spacer>
+      </item>
+      <item>
+       <widget class="QLabel" name="status_pill">
+        <property name="text">
+         <string>YOLOv4-tiny  |  416x416  |  Fire &amp; Smoke</string>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </item>
+    <item>
+     <widget class="QTabWidget" name="sekmeler">
+      <property name="currentIndex">
+       <number>0</number>
+      </property>
+      <widget class="QWidget" name="algilama_sekmesi">
+       <attribute name="title">
+        <string>Detection</string>
+       </attribute>
+       <layout class="QVBoxLayout" name="detection_tab_layout">
+        <property name="spacing">
+         <number>10</number>
+        </property>
+        <property name="leftMargin">
+         <number>6</number>
+        </property>
+        <property name="topMargin">
+         <number>6</number>
+        </property>
+        <property name="rightMargin">
+         <number>6</number>
+        </property>
+        <property name="bottomMargin">
+         <number>6</number>
+        </property>
+        <item>
+         <layout class="QHBoxLayout" name="detection_panels_layout" stretch="16,9">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <item>
+           <widget class="QGroupBox" name="main_feed_group">
+            <property name="title">
+             <string>Video / Image Feed</string>
+            </property>
+            <layout class="QVBoxLayout" name="main_feed_layout">
+             <item>
+              <widget class="QLabel" name="resim_label">
+               <property name="minimumSize">
+                <size>
+                 <width>520</width>
+                 <height>420</height>
+                </size>
+               </property>
+               <property name="text">
+                <string>No feed loaded. Select "Upload Image" or "Detect Video".</string>
+               </property>
+               <property name="alignment">
+                <set>Qt::AlignCenter</set>
+               </property>
+               <property name="scaledContents">
+                <bool>false</bool>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <layout class="QVBoxLayout" name="right_side_layout" stretch="3,3,3">
+            <property name="spacing">
+             <number>8</number>
+            </property>
+            <item>
+             <widget class="QGroupBox" name="fire_group">
+              <property name="title">
+               <string>Fire Snapshot</string>
+              </property>
+              <layout class="QVBoxLayout" name="fire_group_layout">
+               <item>
+                <widget class="QLabel" name="resim_label2">
+                 <property name="minimumSize">
+                  <size>
+                   <width>280</width>
+                   <height>150</height>
+                  </size>
+                 </property>
+                 <property name="text">
+                  <string>No fire snapshot</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                 <property name="scaledContents">
+                  <bool>false</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="smoke_group">
+              <property name="title">
+               <string>Smoke Snapshot</string>
+              </property>
+              <layout class="QVBoxLayout" name="smoke_group_layout">
+               <item>
+                <widget class="QLabel" name="resim_label3">
+                 <property name="minimumSize">
+                  <size>
+                   <width>280</width>
+                   <height>150</height>
+                  </size>
+                 </property>
+                 <property name="text">
+                  <string>No smoke snapshot</string>
+                 </property>
+                 <property name="alignment">
+                  <set>Qt::AlignCenter</set>
+                 </property>
+                 <property name="scaledContents">
+                  <bool>false</bool>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+            <item>
+             <widget class="QGroupBox" name="console_group">
+              <property name="title">
+               <string>Event Log</string>
+              </property>
+              <layout class="QVBoxLayout" name="console_group_layout">
+               <item>
+                <widget class="QPlainTextEdit" name="konsol">
+                 <property name="readOnly">
+                  <bool>true</bool>
+                 </property>
+                 <property name="placeholderText">
+                  <string>Alerts and detection logs will appear here...</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </widget>
+            </item>
+           </layout>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <layout class="QHBoxLayout" name="action_bar_layout">
+          <property name="spacing">
+           <number>8</number>
+          </property>
+          <item>
+           <widget class="QPushButton" name="algilama_butonu">
+            <property name="text">
+             <string>Detect Video</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="upload_image_button">
+            <property name="text">
+             <string>Upload Image</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="stop_button">
+            <property name="text">
+             <string>Stop</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <spacer name="action_bar_spacer">
+            <property name="orientation">
+             <enum>Qt::Horizontal</enum>
+            </property>
+            <property name="sizeHint" stdset="0">
+             <size>
+              <width>40</width>
+              <height>20</height>
+             </size>
+            </property>
+           </spacer>
+          </item>
+          <item>
+           <widget class="QPushButton" name="sms_butonu">
+            <property name="text">
+             <string>Send SMS</string>
+            </property>
+           </widget>
+          </item>
+          <item>
+           <widget class="QPushButton" name="mail_butonu">
+            <property name="text">
+             <string>Send Email</string>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="ayarlar_sekmesi">
+       <attribute name="title">
+        <string>Settings</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="settings_main_layout" stretch="4,7">
+        <property name="spacing">
+         <number>12</number>
+        </property>
+        <property name="leftMargin">
+         <number>8</number>
+        </property>
+        <property name="topMargin">
+         <number>8</number>
+        </property>
+        <property name="rightMargin">
+         <number>8</number>
+        </property>
+        <property name="bottomMargin">
+         <number>8</number>
+        </property>
+        <item>
+         <layout class="QVBoxLayout" name="settings_left_col" stretch="0,1">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <item>
+           <widget class="QGroupBox" name="add_contact_group">
+            <property name="title">
+             <string>Add Authorized Contact</string>
+            </property>
+            <layout class="QVBoxLayout" name="form_layout">
+             <property name="spacing">
+              <number>6</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="label">
+               <property name="class" stdset="0">
+                <string>field_label</string>
+               </property>
+               <property name="text">
+                <string>Authorized Name</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="yetkili_adi_text">
+               <property name="placeholderText">
+                <string>Full name</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_2">
+               <property name="class" stdset="0">
+                <string>field_label</string>
+               </property>
+               <property name="text">
+                <string>Mobile Phone</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="yetkili_cep_telefonu_text">
+               <property name="placeholderText">
+                <string>Phone number</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="label_3">
+               <property name="class" stdset="0">
+                <string>field_label</string>
+               </property>
+               <property name="text">
+                <string>Email Address</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="yetkili_mail_adresi_text">
+               <property name="placeholderText">
+                <string>Email address</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="settings_btn_row">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QPushButton" name="yetkili_kaydet_butonu">
+                 <property name="text">
+                  <string>Save Contact</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="yetkili_duzenle_butonu">
+                 <property name="text">
+                  <string>Edit Selected</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="yetkili_sil_butonu">
+                 <property name="text">
+                  <string>Delete Selected</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="settings_log_group">
+            <property name="title">
+             <string>Activity Log</string>
+            </property>
+            <layout class="QVBoxLayout" name="settings_log_layout">
+             <item>
+              <widget class="QPlainTextEdit" name="konsol_ayarlar">
+               <property name="readOnly">
+                <bool>true</bool>
+               </property>
+               <property name="placeholderText">
+                <string>Database status updates appear here...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="contacts_table_group">
+          <property name="title">
+           <string>Authorized Personnel Directory (ffd1.db)</string>
+          </property>
+          <layout class="QVBoxLayout" name="contacts_table_layout">
+           <item>
+            <widget class="QTableWidget" name="yetkili_table_widget">
+             <property name="alternatingRowColors">
+              <bool>true</bool>
+             </property>
+             <property name="selectionBehavior">
+              <enum>QAbstractItemView::SelectRows</enum>
+             </property>
+             <property name="editTriggers">
+              <set>QAbstractItemView::DoubleClicked|QAbstractItemView::EditKeyPressed</set>
+             </property>
+             <column>
+              <property name="text">
+               <string>ID</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Full Name</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Mobile Phone</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Email Address</string>
+              </property>
+             </column>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+      <widget class="QWidget" name="bolgeler_sekmesi">
+       <attribute name="title">
+        <string>Regions</string>
+       </attribute>
+       <layout class="QHBoxLayout" name="regions_main_layout" stretch="4,7">
+        <property name="spacing">
+         <number>12</number>
+        </property>
+        <property name="leftMargin">
+         <number>8</number>
+        </property>
+        <property name="topMargin">
+         <number>8</number>
+        </property>
+        <property name="rightMargin">
+         <number>8</number>
+        </property>
+        <property name="bottomMargin">
+         <number>8</number>
+        </property>
+        <item>
+         <layout class="QVBoxLayout" name="regions_left_col" stretch="0,1">
+          <property name="spacing">
+           <number>10</number>
+          </property>
+          <item>
+           <widget class="QGroupBox" name="add_region_group">
+            <property name="title">
+             <string>Add / Manage Sector</string>
+            </property>
+            <layout class="QVBoxLayout" name="region_form_layout">
+             <property name="spacing">
+              <number>6</number>
+             </property>
+             <item>
+              <widget class="QLabel" name="region_id_label">
+               <property name="class" stdset="0">
+                <string>field_label</string>
+               </property>
+               <property name="text">
+                <string>Sector ID</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="region_id_text">
+               <property name="placeholderText">
+                <string>e.g., SEC-04</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="region_name_label">
+               <property name="class" stdset="0">
+                <string>field_label</string>
+               </property>
+               <property name="text">
+                <string>Zone Name</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLineEdit" name="region_name_text">
+               <property name="placeholderText">
+                <string>Zone or watchtower name</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QLabel" name="region_feed_label">
+               <property name="class" stdset="0">
+                <string>field_label</string>
+               </property>
+               <property name="text">
+                <string>Feed Source (File, Folder, Webcam Index, or RTSP)</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="region_feed_row">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QLineEdit" name="region_feed_text">
+                 <property name="placeholderText">
+                  <string>Path, camera index (0), or URL</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="region_browse_button">
+                 <property name="text">
+                  <string>Browse</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QLabel" name="region_status_label">
+               <property name="class" stdset="0">
+                <string>field_label</string>
+               </property>
+               <property name="text">
+                <string>Status</string>
+               </property>
+              </widget>
+             </item>
+             <item>
+              <widget class="QComboBox" name="region_status_combo">
+               <item>
+                <property name="text">
+                 <string>Active</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Standby</string>
+                </property>
+               </item>
+               <item>
+                <property name="text">
+                 <string>Offline</string>
+                </property>
+               </item>
+              </widget>
+             </item>
+             <item>
+              <layout class="QHBoxLayout" name="region_btn_row">
+               <property name="spacing">
+                <number>6</number>
+               </property>
+               <item>
+                <widget class="QPushButton" name="region_save_button">
+                 <property name="text">
+                  <string>Add Sector</string>
+                 </property>
+                </widget>
+               </item>
+               <item>
+                <widget class="QPushButton" name="region_delete_button">
+                 <property name="text">
+                  <string>Delete Selected</string>
+                 </property>
+                </widget>
+               </item>
+              </layout>
+             </item>
+             <item>
+              <widget class="QPushButton" name="region_detect_button">
+               <property name="text">
+                <string>Run Detection on Selected Sector</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+          <item>
+           <widget class="QGroupBox" name="region_log_group">
+            <property name="title">
+             <string>Sector Activity Log</string>
+            </property>
+            <layout class="QVBoxLayout" name="region_log_layout">
+             <item>
+              <widget class="QPlainTextEdit" name="region_log_console">
+               <property name="readOnly">
+                <bool>true</bool>
+               </property>
+               <property name="placeholderText">
+                <string>Sector updates appear here...</string>
+               </property>
+              </widget>
+             </item>
+            </layout>
+           </widget>
+          </item>
+         </layout>
+        </item>
+        <item>
+         <widget class="QGroupBox" name="regions_group">
+          <property name="title">
+           <string>Monitored Forest Sectors (ffd1.db)</string>
+          </property>
+          <layout class="QVBoxLayout" name="regions_group_layout">
+           <item>
+            <widget class="QTableWidget" name="regions_table_widget">
+             <property name="alternatingRowColors">
+              <bool>true</bool>
+             </property>
+             <property name="editTriggers">
+              <set>QAbstractItemView::DoubleClicked|QAbstractItemView::EditKeyPressed</set>
+             </property>
+             <property name="selectionBehavior">
+              <enum>QAbstractItemView::SelectRows</enum>
+             </property>
+             <column>
+              <property name="text">
+               <string>ID</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Sector ID</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Zone Name</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Feed Source</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Confidence / NMS</string>
+              </property>
+             </column>
+             <column>
+              <property name="text">
+               <string>Status</string>
+              </property>
+             </column>
+            </widget>
+           </item>
+          </layout>
+         </widget>
+        </item>
+       </layout>
+      </widget>
+     </widget>
+    </item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>1300</width>
+     <height>22</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources/>
+ <connections/>
+</ui>
